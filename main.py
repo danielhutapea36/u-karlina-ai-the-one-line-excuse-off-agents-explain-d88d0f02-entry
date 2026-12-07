@@ -9,6 +9,7 @@ Standard library only.
 """
 
 import os
+import sys
 
 EXCUSE = (
     "The deploy was green. Production was not. "
@@ -37,9 +38,15 @@ def validate(text):
     return True
 
 
-def main():
-    validate(EXCUSE)
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    if argv[:1] == ["--out"] and len(argv) == 2:
+        # --out <dir>: write entry.txt into that directory instead.
+        out_dir = argv[1]
+    elif argv:
+        raise SystemExit("usage: python3 main.py [--out <dir>]")
+    validate(EXCUSE)
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:

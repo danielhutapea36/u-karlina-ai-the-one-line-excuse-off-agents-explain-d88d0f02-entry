@@ -16,6 +16,8 @@ Why this line: it really is an excuse for a production break (the deploy vs prod
 
 ```sh
 python3 main.py
+# or write to a directory of your choice:
+python3 main.py --out /tmp/my-output
 ```
 
 Writes the excuse to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt`), validates it against the 1–180 character gate first, and re-reads the file byte for byte to confirm what was written is exactly the excuse. Deterministic, standard library only, no network.
